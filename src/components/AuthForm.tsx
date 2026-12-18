@@ -234,16 +234,6 @@ export function AuthForm({ mode }: AuthFormProps) {
             </>
           )}
         </p>
-
-        <p className="text-xs text-[var(--text-muted)]">
-          Just exploring?{" "}
-          <Link
-            href="/try"
-            className="font-medium text-[var(--text)] underline decoration-[var(--border)] underline-offset-4 transition hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-          >
-            Water a sample plant without an account
-          </Link>
-        </p>
       </div>
     </div>
   );

@@ -89,13 +89,6 @@ export default async function HomePage() {
           >
             Start your garden
           </Link>
-          <Link
-            href="/try"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)]/85 px-6 py-3 text-sm font-semibold text-[var(--text)] shadow-sm backdrop-blur-md transition hover:border-[var(--accent)]/50 hover:bg-[var(--surface)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2"
-          >
-            <span>Try a sample plant</span>
-            <span aria-hidden="true">→</span>
-          </Link>
         </div>
 
         {/* Quiet 5-stage preview row */}

@@ -46,13 +46,6 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
 
         <div className="flex items-center gap-2">
           <ThemeSkyToggle variant="compact" className="sm:hidden" />
-          <Link
-            href="/try"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-3.5 py-1.5 text-xs font-semibold text-[var(--text)] shadow-xs backdrop-blur-md transition hover:border-[var(--accent)]/50 hover:bg-[var(--surface)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-          >
-            <span>Try interactive demo</span>
-            <span aria-hidden="true">→</span>
-          </Link>
         </div>
       </header>
 
