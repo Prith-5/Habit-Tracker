@@ -1,0 +1,20 @@
+# Architectural & Product Decisions
+
+This file records clarifying decisions made where the specification allowed reasonable choices.
+
+## M1 — Setup & Data Model
+1. **Calendar date storage (`CheckIn.date`, `RainDayUse.date`)**: Stored as ISO calendar date strings (`YYYY-MM-DD`) in the user's stored IANA timezone rather than UTC timestamps. This guarantees "day" always means the user's local calendar date and enforces uniqueness (`@@unique([habitId, date])`) without timezone conversion bugs.
+2. **Habit `startedAt` and Restart behavior**: `Habit.startedAt` is stored as a `DateTime` representing the start of the current plant run (created or restarted). Because death requires >7 consecutive days with no check-in, any pre-death check-ins or rain-day uses are strictly earlier than the restart date; pure game-logic functions filter active-run records by `date >= toDateKey(startedAt, timezone)`. Month view displays all `CheckIn` and `RainDayUse` records for the habit in the selected calendar month, while `startedAt` cleanly scopes the active streak and death countdown without keeping any "graveyard" or death log.
+3. **Seed identifiers**: Starter seeds (`sunflower`, `fern`, `tulip`, `lavender`, `cactus`) and earned seeds (`monstera`, `moonflower`) use lowercase slug IDs stored in `Habit.plantType` and `User.unlockedSeeds`.
+4. **Password hashing**: `bcryptjs` (pure JS bcrypt) is used for password hashing to avoid native addon build issues across Windows dev and Vercel serverless deployments while maintaining standard bcrypt security.
+5. **Database sessions with Auth.js**: Auth.js v5 (`next-auth@5.0.0-beta.32`) is configured with `session: { strategy: "database" }` and a PostgreSQL `Session` model. Because Auth.js Credentials callbacks default to JWT encoding, `callbacks.jwt` creates a `Session` row in PostgreSQL and `jwt.encode` returns the opaque `sessionToken` so every request authenticates against PostgreSQL (`getSessionAndUser`) and sign-out deletes the row (`deleteSession`).
+6. **Prisma 6.19.3**: Selected Prisma 6 stable so deployments to Vercel + Neon/Supabase work out of the box with standard `DATABASE_URL` and without experimental RC APIs.
+
+## M2–M4 — Game Rules & Check-in Transactions
+7. **Death boundary (`daysSinceLastWatered > 7`)**: The spec states `"Death: more than 7 consecutive days with no check-in"` and `"Countdown while thirsty: 'dies in N days', N = 8 - daysSinceLastWatered, minimum 0"`. At `daysSinceLastWatered === 7`, `N = 1` ("dies in 1 day", state `dying`); at `daysSinceLastWatered >= 8`, `N = 0` and the plant is `dead`. If a habit has never been watered in its current run, `startedAt` serves as the anchor date so day 0 is never thirsty and >7 days of neglect still triggers death.
+8. **Rain-day eligibility (`canUseRainDay`)**: Using a rain day covers `yesterday` (`RainDayUse` on `yesterdayKey`). Option (a) ("use a rain day: yesterday is covered and the streak is preserved") is enabled when `isThirsty && rainDaysAvailable > 0 && atRiskStreak > 0` (i.e. only yesterday was missed and there is a prior streak to preserve). If more than one consecutive day was missed, the UI explains why a rain day cannot bridge a multi-day gap and offers option (b) ("just water today: streak resets to 1") so rain days are never wasted for a 0-day streak.
+9. **Undo protection against rain-day farming**: Because undo is permitted for today only, undoing today's check-in when today's streak was a multiple of 7 decrements `rainDaysEarned` by 1 (if `rainDaysEarned > rainDaysUsed`) and recomputes `bestStreak`, while preserving permanent seed unlocks (`User.unlockedSeeds`).
+
+## M5–M8 — UI & Dev Clock
+10. **Four plant states (`growing`, `thirsty`, `dying`, `dead`)**: A thirsty plant with `diesInDays <= 3` is classified as `dying` (urgent visual cue); `diesInDays >= 4` is `thirsty`; `daysSinceAnchor > 7` is `dead`; otherwise `growing`.
+11. **Dev-only fake date control**: Implemented via an HTTP cookie (`garden_dev_date`) read only when `NODE_ENV !== "production"`. `/api/dev/date` returns `404` in production and `DevDateControl` is not rendered in production builds.

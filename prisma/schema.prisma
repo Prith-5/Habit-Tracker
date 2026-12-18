@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+enum HabitStatus {
+  alive
+  dead
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  passwordHash  String
+  timezone      String   @default("UTC")
+  totalCheckIns Int      @default(0)
+  unlockedSeeds String[] @default(["sunflower", "rose", "tulip", "lavender", "cactus", "sakura"])
+  createdAt     DateTime @default(now())
+
+  habits   Habit[]
+  sessions Session[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Habit {
+  id             String      @id @default(cuid())
+  userId         String
+  name           String
+  plantType      String
+  status         HabitStatus @default(alive)
+  startedAt      DateTime    @default(now())
+  rainDaysEarned Int         @default(0)
+  rainDaysUsed   Int         @default(0)
+  bestStreak     Int         @default(0)
+  sortOrder      Int         @default(0)
+  targetDays     Int[]       @default([0, 1, 2, 3, 4, 5, 6])
+  createdAt      DateTime    @default(now())
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  checkIns    CheckIn[]
+  rainDayUses RainDayUse[]
+
+  @@index([userId])
+}
+
+model CheckIn {
+  id        String   @id @default(cuid())
+  habitId   String
+  date      String
+  note      String?
+  createdAt DateTime @default(now())
+
+  habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+  @@index([habitId])
+}
+
+model RainDayUse {
+  id        String   @id @default(cuid())
+  habitId   String
+  date      String
+  createdAt DateTime @default(now())
+
+  habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+  @@index([habitId])
+}

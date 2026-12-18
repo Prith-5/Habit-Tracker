@@ -1,0 +1,348 @@
+/* src/app/globals.css */
+@import "tailwindcss";
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme="light"], [data-theme="light"] *)) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  --bg: #f5f3ec;
+  --surface: #ffffff;
+  --surface-elevated: #faf8f3;
+  --surface-muted: #ebe7dc;
+  --text: #162219;
+  --text-muted: #516154;
+  --border: #d6d1c4;
+  --accent: #2f7a4d;
+  --accent-hover: #25633e;
+  --accent-fg: #ffffff;
+  --cta: #eba628;
+  --cta-hover: #d8931a;
+  --cta-fg: #1b170e;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --hero-heading: #16241a;
+
+  /* In-app specimen & ambient surfaces */
+  --app-glow: rgba(47, 122, 77, 0.08);
+  --specimen-bg: radial-gradient(circle at 50% 42%, #e6efe6 0%, #dbe7dc 100%);
+  --specimen-moon-bg: radial-gradient(circle at 50% 38%, #263159 0%, #151c36 100%);
+
+  /* Garden backdrop palette (daylight conservatory) */
+  --garden-sky-top: #dceee0;
+  --garden-sky-mid: #f3f2e8;
+  --garden-sky-bottom: #ece5d2;
+  --garden-glow: rgba(246, 206, 114, 0.42);
+  --garden-hill-back: #c4dec5;
+  --garden-hill-mid: #99c19c;
+  --garden-hill-front: #5c9166;
+  --garden-soil: #3d6b48;
+  --garden-flora-1: #3b7c4f;
+  --garden-flora-2: #2c623d;
+  --garden-petal-sun: #eab308;
+  --garden-petal-tulip: #e16b5c;
+  --garden-petal-lavender: #8b74bd;
+  --garden-mote: rgba(217, 159, 6, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1611;
+    --surface: #152119;
+    --surface-elevated: #19281e;
+    --surface-muted: #1f3025;
+    --text: #f0eee6;
+    --text-muted: #98aa9b;
+    --border: #26382c;
+    --accent: #4ade80;
+    --accent-hover: #22c55e;
+    --accent-fg: #052e16;
+    --cta: #f5b53d;
+    --cta-hover: #e5a329;
+    --cta-fg: #18140b;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --hero-heading: #f4efe2;
+
+    /* In-app specimen & ambient surfaces */
+    --app-glow: rgba(74, 222, 128, 0.08);
+    --specimen-bg: radial-gradient(circle at 50% 42%, #1d3124 0%, #132018 100%);
+    --specimen-moon-bg: radial-gradient(circle at 50% 38%, #25305c 0%, #111730 100%);
+
+    /* Garden backdrop palette (twilight garden) */
+    --garden-sky-top: #0b1410;
+    --garden-sky-mid: #111d16;
+    --garden-sky-bottom: #18281e;
+    --garden-glow: rgba(74, 222, 128, 0.14);
+    --garden-hill-back: #172a1f;
+    --garden-hill-mid: #1d3627;
+    --garden-hill-front: #224430;
+    --garden-soil: #142b1d;
+    --garden-flora-1: #2b5a3d;
+    --garden-flora-2: #1f452e;
+    --garden-petal-sun: #ca8a04;
+    --garden-petal-tulip: #be5a4e;
+    --garden-petal-lavender: #8a75b8;
+    --garden-mote: rgba(167, 243, 208, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1611;
+  --surface: #152119;
+  --surface-elevated: #19281e;
+  --surface-muted: #1f3025;
+  --text: #f0eee6;
+  --text-muted: #98aa9b;
+  --border: #26382c;
+  --accent: #4ade80;
+  --accent-hover: #22c55e;
+  --accent-fg: #052e16;
+  --cta: #f5b53d;
+  --cta-hover: #e5a329;
+  --cta-fg: #18140b;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --hero-heading: #f4efe2;
+
+  /* In-app specimen & ambient surfaces */
+  --app-glow: rgba(74, 222, 128, 0.08);
+  --specimen-bg: radial-gradient(circle at 50% 42%, #1d3124 0%, #132018 100%);
+  --specimen-moon-bg: radial-gradient(circle at 50% 38%, #25305c 0%, #111730 100%);
+
+  /* Garden backdrop palette (twilight garden) */
+  --garden-sky-top: #0b1410;
+  --garden-sky-mid: #111d16;
+  --garden-sky-bottom: #18281e;
+  --garden-glow: rgba(74, 222, 128, 0.14);
+  --garden-hill-back: #172a1f;
+  --garden-hill-mid: #1d3627;
+  --garden-hill-front: #224430;
+  --garden-soil: #142b1d;
+  --garden-flora-1: #2b5a3d;
+  --garden-flora-2: #1f452e;
+  --garden-petal-sun: #ca8a04;
+  --garden-petal-tulip: #be5a4e;
+  --garden-petal-lavender: #8a75b8;
+  --garden-mote: rgba(167, 243, 208, 0.6);
+}
+
+/* Sun / Moon visibility helpers synced to manual & system theme */
+.theme-show-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-show-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-show-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-show-light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme-show-dark {
+    display: block;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+@keyframes garden-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes garden-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes plant-pop {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.garden-mote {
+  animation: garden-float 7s ease-in-out infinite;
+}
+
+.garden-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: garden-sway 6.5s ease-in-out infinite;
+}
+
+.plant-pop {
+  animation: plant-pop 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-mote,
+  .garden-sway,
+  .plant-pop {
+    animation: none;
+  }
+}
+
+@keyframes water-droplet-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) scale(0.45);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -24px)) scale(1.1);
+  }
+}
+
+@keyframes water-ring-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+@keyframes stage-level-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-water-drop {
+  animation: water-droplet-burst 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-water-ring {
+  animation: water-ring-pulse 0.9s ease-out forwards;
+}
+
+.animate-stage-pop {
+  animation: stage-level-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes garden-plant-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(1.4deg);
+  }
+  70% {
+    transform: rotate(-1.2deg);
+  }
+}
+
+.animate-garden-sway {
+  animation: garden-plant-sway 5.5s ease-in-out infinite;
+}
+
+@keyframes garden-rain-fall {
+  0% {
+    opacity: 0;
+    transform: translate(6px, -18px);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-10px, 54px);
+  }
+}
+
+@keyframes sakura-petal-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22px, 44px) rotate(135deg);
+  }
+}
+
+@keyframes pond-ripple-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.animate-garden-rain {
+  animation: garden-rain-fall 1.15s linear infinite;
+}
+
+.animate-sakura-petal {
+  animation: sakura-petal-drift 3.8s ease-in-out infinite;
+}
+
+.animate-pond-ripple {
+  animation: pond-ripple-pulse 2.8s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
