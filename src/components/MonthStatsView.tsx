@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   STAGE_LABELS,
-  STATE_LABELS,
   getMonthCalendarDays,
   getSeedById,
   type DateKey,

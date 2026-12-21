@@ -127,14 +127,14 @@ describe("Habit & CheckIn API — Auth, Authorization, and Validation", () => {
       email: "b@example.com",
       timezone: "UTC",
       totalCheckIns: 0,
-      unlockedSeeds: ["sunflower", "fern", "tulip", "lavender", "cactus"],
+      unlockedSeeds: ["sunflower", "rose", "tulip", "lavender", "cactus", "sakura"],
     });
 
     mockPrisma.user.findUnique.mockResolvedValue({
       id: "user-b",
       timezone: "UTC",
       totalCheckIns: 0,
-      unlockedSeeds: ["sunflower", "fern", "tulip", "lavender", "cactus"],
+      unlockedSeeds: ["sunflower", "rose", "tulip", "lavender", "cactus", "sakura"],
     });
     // Query with { id: "habit-owned-by-a", userId: "user-b" } returns null / count 0
     mockPrisma.habit.findFirst.mockResolvedValue(null);
@@ -206,19 +206,19 @@ describe("Habit & CheckIn API — Auth, Authorization, and Validation", () => {
       email: "a@example.com",
       timezone: "UTC",
       totalCheckIns: 3,
-      unlockedSeeds: ["sunflower", "fern", "tulip", "lavender", "cactus"],
+      unlockedSeeds: ["sunflower", "rose", "tulip", "lavender", "cactus","sakura"],
     });
     mockPrisma.user.findUnique.mockResolvedValue({
       id: "user-a",
       timezone: "UTC",
       totalCheckIns: 3,
-      unlockedSeeds: ["sunflower", "fern", "tulip", "lavender", "cactus"],
+      unlockedSeeds: ["sunflower", "rose", "tulip", "lavender", "cactus", "sakura"],
     });
 
     const lockedRes = await createHabit(
       new Request("http://localhost/api/habits", {
         method: "POST",
-        body: JSON.stringify({ name: "Meditate", plantType: "monstera" }),
+        body: JSON.stringify({ name: "Meditate", plantType: "lotus" }),
       }),
     );
     expect(lockedRes.status).toBe(403);
@@ -263,13 +263,13 @@ describe("Habit & CheckIn API — Auth, Authorization, and Validation", () => {
       email: "a@example.com",
       timezone: "UTC",
       totalCheckIns: 49,
-      unlockedSeeds: ["sunflower", "fern", "tulip", "lavender", "cactus"],
+      unlockedSeeds: ["sunflower", "rose", "tulip", "lavender", "cactus", "sakura"],
     });
     mockPrisma.user.findUnique.mockResolvedValue({
       id: "user-a",
       timezone: "UTC",
       totalCheckIns: 49,
-      unlockedSeeds: ["sunflower", "fern", "tulip", "lavender", "cactus"],
+      unlockedSeeds: ["sunflower", "rose", "tulip", "lavender", "cactus", "sakura"],
     });
 
     // 6-day streak ending yesterday -> watering today makes 7-day streak + 50th total check-in
@@ -328,7 +328,7 @@ describe("Habit & CheckIn API — Auth, Authorization, and Validation", () => {
       habit: { evaluation: { streak: number; stage: string } };
     };
     expect(json.earnedRainDay).toBe(true);
-    expect(json.newlyUnlockedSeeds).toEqual(["monstera"]);
+    expect(json.newlyUnlockedSeeds).toEqual(["lotus"]);
     expect(json.totalCheckIns).toBe(50);
     expect(json.habit.evaluation.streak).toBe(7);
     expect(json.habit.evaluation.stage).toBe("bud");
@@ -336,7 +336,7 @@ describe("Habit & CheckIn API — Auth, Authorization, and Validation", () => {
       where: { id: "user-a" },
       data: {
         totalCheckIns: 50,
-        unlockedSeeds: expect.arrayContaining(["monstera"]),
+        unlockedSeeds: expect.arrayContaining(["lotus"]),
       },
     });
   });

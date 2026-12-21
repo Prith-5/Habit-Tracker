@@ -35,3 +35,15 @@ export const timezoneSchema = z.object({
       message: "Invalid IANA timezone.",
     }),
 });
+
+export const forgotPasswordSchema = z.object({
+  email: emailField,
+});
+
+export const resetPasswordSchema = z.object({
+  token: z.string().trim().min(1, "Reset token is missing.").max(256),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters.")
+    .max(128, "Password is too long."),
+});

@@ -333,30 +333,37 @@ describe("Game Logic — Longest Streak & Seed Unlocks", () => {
     expect(longest).toBe(10);
   });
 
-  it("unlocks Monstera at 50 total check-ins and Moonflower at 21-day streak permanently", () => {
+  it("unlocks Lotus at 50 total check-ins and Hibiscus at 21-day streak permanently", () => {
     const starterOnly = evaluateUnlockedSeeds({
-      currentlyUnlocked: ["sunflower", "fern", "tulip", "lavender", "cactus"],
+      currentlyUnlocked: [
+        "sunflower",
+        "rose",
+        "tulip",
+        "lavender",
+        "cactus",
+        "sakura",
+      ],
       totalCheckIns: 49,
       currentStreak: 20,
     });
-    expect(starterOnly).not.toContain("monstera");
-    expect(starterOnly).not.toContain("moonflower");
+    expect(starterOnly).not.toContain("lotus");
+    expect(starterOnly).not.toContain("hibiscus");
 
-    const withMonstera = evaluateUnlockedSeeds({
+    const withLotus = evaluateUnlockedSeeds({
       currentlyUnlocked: starterOnly,
       totalCheckIns: 50,
       currentStreak: 5,
     });
-    expect(withMonstera).toContain("monstera");
-    expect(withMonstera).not.toContain("moonflower");
+    expect(withLotus).toContain("lotus");
+    expect(withLotus).not.toContain("hibiscus");
 
     const withBoth = evaluateUnlockedSeeds({
-      currentlyUnlocked: withMonstera,
+      currentlyUnlocked: withLotus,
       totalCheckIns: 50,
       currentStreak: 21,
     });
-    expect(withBoth).toContain("monstera");
-    expect(withBoth).toContain("moonflower");
+    expect(withBoth).toContain("lotus");
+    expect(withBoth).toContain("hibiscus");
 
     // Permanent: stays unlocked even if currentStreak later drops to 0
     const retained = evaluateUnlockedSeeds({
@@ -364,7 +371,7 @@ describe("Game Logic — Longest Streak & Seed Unlocks", () => {
       totalCheckIns: 50,
       currentStreak: 0,
     });
-    expect(retained).toContain("monstera");
-    expect(retained).toContain("moonflower");
+    expect(retained).toContain("lotus");
+    expect(retained).toContain("hibiscus");
   });
 });

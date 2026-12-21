@@ -168,6 +168,16 @@ export function AuthForm({ mode }: AuthFormProps) {
             className={inputClass}
             placeholder={mode === "signup" ? "At least 8 characters" : "Your password"}
           />
+          {mode === "login" && (
+            <div className="mt-1.5 text-right">
+              <Link
+                href="/forgot-password"
+                className="text-xs font-medium text-[var(--accent)] underline-offset-4 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
+          )}
         </div>
 
         {mode === "signup" && (

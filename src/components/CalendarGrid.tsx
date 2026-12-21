@@ -224,7 +224,7 @@ export function CalendarGrid({
                 key={dateKey}
                 type="button"
                 role="gridcell"
-                aria-pressed={isSelected}
+                aria-selected={isSelected}
                 aria-label={`${dateKey}: ${completed} of ${scheduled} completed${isToday ? " (Today)" : ""}`}
                 onClick={() => onSelectDate(dateKey)}
                 className={`flex h-14 flex-col justify-between rounded-xl border p-1.5 text-left text-xs transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cta)] sm:h-[62px] sm:p-2 ${cellStyle} ${
@@ -307,7 +307,7 @@ export function CalendarGrid({
               key={dateKey}
               type="button"
               role="gridcell"
-              aria-pressed={isSelected}
+              aria-selected={isSelected}
               aria-label={`${dateKey}: ${statusLabel || kind}${isToday ? " (Today)" : ""}${hasNote ? ", has note" : ""}`}
               onClick={() => onSelectDate(dateKey)}
               className={`flex h-14 flex-col justify-between rounded-xl border p-1.5 text-left text-xs transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cta)] sm:h-[62px] sm:p-2 ${cellStyle} ${

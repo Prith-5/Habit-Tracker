@@ -69,7 +69,7 @@ test("full garden lifecycle: signup, create, water, 7-day rain day, thirsty resc
     .getByRole("button", { name: "Restart with fresh seed" })
     .click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("dialog").getByRole("button", { name: /Fern/i }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /Rose/i }).click();
   await page.getByRole("button", { name: "Plant fresh seed" }).click();
 
   await expect(page.getByText("0-day streak", { exact: true })).toBeVisible();
@@ -96,6 +96,6 @@ test("full garden lifecycle: signup, create, water, 7-day rain day, thirsty resc
   await nav.getByRole("link", { name: "Seeds", exact: true }).click();
   await expect(page).toHaveURL(/\/seeds/, { timeout: 15_000 });
   await expect(page.getByText("5 of 7 seeds unlocked")).toBeVisible();
-  await expect(page.getByText("Monstera", { exact: true })).toBeVisible();
-  await expect(page.getByText("Moonflower", { exact: true })).toBeVisible();
+  await expect(page.getByText("Lotus", { exact: true })).toBeVisible();
+  await expect(page.getByText("Hibiscus", { exact: true })).toBeVisible();
 });
